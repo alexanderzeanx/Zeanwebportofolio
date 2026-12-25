@@ -52,7 +52,7 @@
                 { transform: `translateX(${mulai}px)`, opacity: 0 },
                 { transform: 'translateX(0)', opacity: 1 }
             ], {
-                duration: 3000,
+                duration: 2000,
                 easing: 'ease-in-out', // melambat saat menyatu
                 fill: 'both'
             }));
