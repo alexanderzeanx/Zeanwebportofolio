@@ -44,6 +44,14 @@ if (letsGoBtn) {
     });
 
     letsGoBtn.addEventListener('click', closePreloaderNow);
+
+    // Enter = klik tombol "Let's Go", tanpa harus memfokuskan tombol dulu
+    document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' || preloaderClosed) return;
+        if (!letsGoBtn.classList.contains('is-interactive')) return; // tombol belum selesai muncul
+        e.preventDefault();
+        closePreloaderNow();
+    });
 }
 
 
@@ -531,3 +539,100 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
 ['wheel', 'touchstart', 'mousedown', 'keydown'].forEach((type) => {
     window.addEventListener(type, stopSmoothScroll, { passive: true });
 });
+
+/* ==========================================================================
+   SKILLS SLIDER - data dari #skill-data di index.html
+   ========================================================================== */
+const skillRoot = document.getElementById('skill-slider');
+
+if (skillRoot) {
+    const stage = skillRoot.querySelector('.skill__stage');
+    const dotsBox = skillRoot.querySelector('.skill__dots');
+    const make = (tag, cls, text) => {
+        const el = document.createElement(tag);
+        if (cls) el.className = cls;
+        if (text) el.textContent = text;
+        return el;
+    };
+
+    const cards = Array.from(document.querySelectorAll('#skill-data > li'), (li) => {
+        const card = make('article', 'skill__card');
+        const info = make('div', 'skill__info');
+        const icon = make('span', 'skill__icon');
+        icon.append(make('i', `fa-solid ${li.dataset.icon || 'fa-star'}`));
+        // logo pilihan dari gambar.js; ikon lama tetap dipakai kalau kosong / file tidak ada
+        const namaLogo = GAMBAR[li.dataset.ikon];
+        if (namaLogo) {
+            const logo = make('img');
+            logo.alt = '';
+            logo.style.cssText = 'width: 60%; height: 60%; object-fit: contain;';
+            logo.onload = () => icon.replaceChildren(logo);
+            logo.src = FOLDER_GAMBAR + namaLogo;
+        }
+        info.append(icon, make('h3', 'skill__name', li.dataset.title), make('p', 'skill__desc', li.dataset.desc));
+        card.append(info);
+
+        const images = make('ul', 'skill__images');
+        li.querySelectorAll(':scope > ul > li').forEach(({ dataset }) => {
+            const item = make('li', 'skill__item');
+            const img = make('img');
+            img.alt = '';
+            img.draggable = false;
+            img.onerror = () => img.replaceWith(make('i', 'fa-solid fa-image'));
+            img.src = dataset.img || '';
+            item.append(img, make('span', '', dataset.name));
+            images.append(item);
+        });
+        if (images.children.length) card.append(images);
+        stage.append(card);
+        return card;
+    });
+
+    const total = cards.length;
+    const half = Math.floor(total / 2);
+    let current = 0;
+
+    function showSkill(index) {
+        current = (index + total) % total;
+        cards.forEach((card, i) => {
+            const d = ((i - current + total + half) % total) - half;
+            // kartu yang melompat ke sisi seberang tidak dianimasikan
+            const jump = Math.abs(d - Number(card.dataset.d || d)) > 1;
+            if (jump) card.style.transition = 'none';
+            card.dataset.d = d;
+            card.style.setProperty('--d', d);
+            card.classList.toggle('is-active', d === 0);
+            card.classList.toggle('is-side', Math.abs(d) === 1);
+            card.setAttribute('aria-hidden', String(d !== 0));
+            if (jump) { void card.offsetWidth; card.style.transition = ''; }
+        });
+        Array.from(dotsBox.children).forEach((dot, i) => dot.setAttribute('aria-current', String(i === current)));
+    }
+
+    cards.forEach((card, i) => {
+        card.addEventListener('click', () => { if (i !== current) showSkill(i); });
+        const dot = make('button', 'skill__dot');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `Skill ${i + 1}`);
+        dot.addEventListener('click', () => showSkill(i));
+        dotsBox.append(dot);
+    });
+
+    skillRoot.querySelector('.skill__step--prev').addEventListener('click', () => showSkill(current - 1));
+    skillRoot.querySelector('.skill__step--next').addEventListener('click', () => showSkill(current + 1));
+    stage.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); showSkill(current - 1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); showSkill(current + 1); }
+    });
+
+    let startX = null;
+    stage.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener('touchend', (e) => {
+        if (startX === null) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        startX = null;
+        if (Math.abs(dx) > 40) showSkill(current + (dx < 0 ? 1 : -1));
+    });
+
+    if (total) showSkill(0);
+}
