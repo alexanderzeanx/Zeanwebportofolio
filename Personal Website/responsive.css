@@ -331,7 +331,7 @@
         display: flex;
         flex-direction: column;
         margin-left: 0;
-        margin-top: max(6rem, 14vh);
+        margin-top: max(6rem, 10vh);
         padding: 0 1.25rem;
         row-gap: 1.75rem;
     }
@@ -901,5 +901,11 @@
         align-self: center;
         width: 100%;
         max-width: 560px;
+    }
+}
+/* --- HERO: Mobile & tablet, konten sedikit naik --- */
+@media (max-width: 1024px) {
+    .hero__layout > .hero__content {
+        translate: 0 -10vh; /* makin besar angkanya, makin naik */
     }
 }
