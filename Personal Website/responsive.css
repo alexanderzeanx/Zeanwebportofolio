@@ -909,3 +909,35 @@
         translate: 0 -10vh; /* makin besar angkanya, makin naik */
     }
 }
+
+/* ==========================================================================
+   SKILLS
+   ========================================================================== */
+@media (max-width: 768px) {
+    #about {
+        gap: 3.5rem;
+    }
+
+    .skill__item {
+        width: calc(50% - 0.5rem);
+    }
+}
+
+/* HP & tablet: pakai tombol panah, titik disembunyikan */
+@media (max-width: 1024px) {
+    .skill__dots {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .skill {
+        width: calc(100% + 10vw);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skill__card {
+        transition: none;
+    }
+}
