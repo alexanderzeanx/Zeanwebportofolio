@@ -26,7 +26,7 @@ function closePreloaderNow() {
     preloaderClosed = true;
 
     preloaderEl.style.transition = 'transform 3s ease';
-    preloaderEl.style.transform = 'translateY(-100dvh)';
+    preloaderEl.style.transform = 'translateY(-100%)';
 
     preloaderEl.addEventListener('transitionend', () => {
     }, { once: true });
