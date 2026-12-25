@@ -1831,3 +1831,39 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     transform: none;
     transition: none;
 }
+
+#hero::before,
+#hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;           /* di belakang teks dan foto */
+    pointer-events: none;
+}
+
+/* Grid tipis, memudar ke arah tepi */
+#hero::before {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+}
+
+/* Cahaya ungu dan biru yang "bernapas" */
+#hero::after {
+    background:
+        radial-gradient(circle at 75% 35%, rgba(170, 140, 255, 0.35), transparent 40%),
+        radial-gradient(circle at 15% 80%, rgba(60, 130, 255, 0.25), transparent 40%);
+    animation: hero-glow 6s ease-in-out infinite alternate;
+}
+
+@keyframes hero-glow {
+    from { opacity: 0.5; }
+    to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #hero::after { animation: none; }
+}
