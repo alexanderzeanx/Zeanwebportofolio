@@ -53,7 +53,7 @@
                 { transform: 'translateX(0)', opacity: 1 }
             ], {
                 duration: 2200,
-                easing: 'cubic-bezier(.45, 0, .25, 1)', // pelan di awal, pelan saat menyatu
+                easing: 'cubic-bezier(0.4, 0.03, 0.27, 0.33)', // pelan di awal, pelan saat menyatu
                 fill: 'both'
             }));
         }
