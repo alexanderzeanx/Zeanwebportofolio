@@ -311,34 +311,37 @@ body.content-ready #content *::after {
     vertical-align: bottom;
     width: 0;
     border-right: 2px solid transparent;
+    box-sizing: content-box;   /* kursor tidak memakan lebar huruf */
     animation:
         hero-subtitle-typing 10s infinite,
         hero-subtitle-words 10s infinite,
-        hero-subtitle-blink 0.8s steps(1) infinite;
+        hero-subtitle-blink 10s step-end infinite;
 }
 
+/* steps() harus sama dengan jumlah huruf: ACCOUNTING = 10, FINANCE = 7 */
 @keyframes hero-subtitle-typing {
-    0%   { width: 0ch;      animation-timing-function: steps(10); }
-    2%   { width: 0ch;      animation-timing-function: steps(10); }
-    20%  { width: 10ch;     animation-timing-function: steps(10); }
-    38%  { width: 10ch;     animation-timing-function: steps(10); }
-    56%  { width: 0ch;      animation-timing-function: steps(10); }
-    57%  { width: 0ch;      animation-timing-function: steps(10); }
-    73%  { width: 10ch;     animation-timing-function: steps(10); }
-    88%  { width: 10ch;     animation-timing-function: steps(10); }
-    100% { width: 0ch; }
+    0%    { width: 0ch; }
+    2%    { width: 0ch;  animation-timing-function: steps(10); }  /* ketik */
+    20%   { width: 10ch; }                                       /* diam */
+    38%   { width: 10ch; animation-timing-function: steps(10); }  /* hapus */
+    56%   { width: 0ch; }
+    58%   { width: 0ch;  animation-timing-function: steps(7); }   /* ketik */
+    70.6% { width: 7ch; }                                        /* diam */
+    86%   { width: 7ch;  animation-timing-function: steps(7); }   /* hapus */
+    98.6% { width: 0ch; }
+    100%  { width: 0ch; }
 }
 
+/* Kata diganti saat lebarnya 0, jadi pergantian tidak terlihat */
 @keyframes hero-subtitle-words {
-    0%     { content: "ACCOUNTING"; }
-    57%    { content: "ACCOUNTING"; }
-    58%     { content: "FINANCE"; }
-    100%    { content: "FINANCE"; }
+    0%, 56.9%  { content: "ACCOUNTING"; }
+    57%, 100%  { content: "FINANCE"; }
 }
 
+/* Kursor menyala terus saat mengetik/menghapus, berkedip hanya saat diam */
 @keyframes hero-subtitle-blink {
-    0%, 49%   { border-right-color: rgba(255, 255, 255, 0.8); }
-    50%, 100% { border-right-color: transparent; }
+    0%, 28%, 36%, 78%, 86%, 100% { border-right-color: rgba(255, 255, 255, 0.8); }
+    24%, 32%, 74%, 82%           { border-right-color: transparent; }
 }
 
 .hero__description {
@@ -1806,3 +1809,39 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 /* Animasi ketik preloader HP (dipakai di responsive.css) */
 @keyframes preloader-line-1 { to { width: 15ch; } }
 @keyframes preloader-line-2 { to { width: 11ch; } }
+
+#hero::before,
+#hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;           /* di belakang teks dan foto */
+    pointer-events: none;
+}
+
+/* Grid tipis, memudar ke arah tepi */
+#hero::before {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+}
+
+/* Cahaya ungu dan biru yang "bernapas" */
+#hero::after {
+    background:
+        radial-gradient(circle at 75% 35%, rgba(49, 19, 124, 0.74), transparent 40%),
+        radial-gradient(circle at 15% 80%, rgba(3, 3, 3, 0.25), transparent 40%);
+    animation: hero-glow 6s ease-in-out infinite alternate;
+}
+
+@keyframes hero-glow {
+    from { opacity: 0.5; }
+    to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #hero::after { animation: none; }
+}
