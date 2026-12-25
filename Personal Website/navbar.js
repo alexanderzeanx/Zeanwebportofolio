@@ -52,8 +52,8 @@
                 { transform: `translateX(${mulai}px)`, opacity: 0 },
                 { transform: 'translateX(0)', opacity: 1 }
             ], {
-                duration: 2000,
-                easing: 'ease-in-out', // melambat saat menyatu
+                duration: 2200,
+                easing: 'cubic-bezier(.45, 0, .25, 1)', // pelan di awal, pelan saat menyatu
                 fill: 'both'
             }));
         }
