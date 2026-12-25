@@ -130,6 +130,51 @@
                     </div>
                 </div>
             </div>
+
+            <!-- ===== SKILLS ===== -->
+            <div class="skill">
+                <h2 class="skill__title reveal"><i class="fa-solid fa-screwdriver-wrench"></i> My Skills</h2>
+                <div class="skill__slider reveal" id="skill-slider" role="group" aria-roledescription="carousel" aria-label="Keahlian">
+                    <div class="skill__stage" tabindex="0">
+                        <button type="button" class="skill__step skill__step--prev" aria-label="Skill sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
+                        <button type="button" class="skill__step skill__step--next" aria-label="Skill berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                    <div class="skill__dots"></div>
+                </div>
+
+                <!-- DATA SKILL
+                     <li data-title> = satu slide. <li data-img> di dalamnya = satu gambar.
+                     Tambah / hapus <li> untuk menambah / mengurangi gambar atau slide.
+                     data-gambar: nama gambar, file-nya diatur di gambar.js.
+                     data-ikon: nama logo slide di gambar.js (data-icon = ikon cadangan). -->
+                <ul id="skill-data" hidden>
+                    <li data-icon="fa-book" data-ikon="ikonSkill1" data-title="Pencatatan Transaksi" data-desc="Mencatat transaksi ke dalam jurnal dengan teliti dan rapi.">
+                        <ul>
+                            <li data-gambar="skillExcel" data-name="Microsoft Excel"></li>
+                            <li data-gambar="skillAkuntansi" data-name="Software Akuntansi"></li>
+                            <li data-gambar="skillAkuntansi" data-name="Software Akuntansi"></li>
+                            <li data-gambar="skillAkuntansi" data-name="Software Akuntansi"></li>
+                        </ul>
+                    </li>
+                    <li data-icon="fa-file-invoice-dollar" data-ikon="ikonSkill2" data-title="Pelaporan Keuangan" data-desc="Menyusun siklus akuntansi dari jurnal hingga laporan keuangan.">
+                        <ul>
+                            <li data-gambar="skillExcel" data-name="Microsoft Excel"></li>
+                            <li data-gambar="skillWord" data-name="Microsoft Word"></li>
+                        </ul>
+                    </li>
+                    <li data-icon="fa-chart-column" data-ikon="ikonSkill3" data-title="Analisis Data" data-desc="Merangkum data dengan rumus dan fungsi agar mudah dibaca.">
+                        <ul>
+                            <li data-gambar="skillExcel" data-name="Microsoft Excel"></li>
+                        </ul>
+                    </li>
+                    <li data-icon="fa-keyboard" data-ikon="ikonSkill4" data-title="Input Data" data-desc="Menginput data resi secara cepat dan tepat.">
+                        <ul>
+                            <li data-gambar="skillPos" data-name="Aplikasi POS"></li>
+                            <li data-gambar="skillExcel" data-name="Microsoft Excel"></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
         </section>
         <section id="experience">
             <div class="experience__layout">
