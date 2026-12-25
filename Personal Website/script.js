@@ -26,10 +26,15 @@ function closePreloaderNow() {
     preloaderClosed = true;
 
     preloaderEl.style.transition = 'transform 3s ease';
-    preloaderEl.style.transform = 'translateY(-100dvh)';
+    // -100% = setinggi preloader sendiri, jadi tetap pas walau layar HP berubah tinggi
+    preloaderEl.style.transform = 'translateY(-100%)';
 
-    preloaderEl.addEventListener('transitionend', () => {
-    }, { once: true });
+    // Setelah selesai naik, sembunyikan total supaya tidak bisa muncul lagi
+    preloaderEl.addEventListener('transitionend', (e) => {
+        if (e.target === preloaderEl && e.propertyName === 'transform') {
+            preloaderEl.style.display = 'none';
+        }
+    });
 
     document.body.classList.add('content-ready');
     
