@@ -5,7 +5,7 @@
    ========================================================================== */
 
 // Folder tempat semua file gambar disimpan (akhiri dengan /)
-const FOLDER_GAMBAR = 'gambar/';
+const FOLDER_GAMBAR = 'Gambar/';
 
 const GAMBAR = {
     // Home
