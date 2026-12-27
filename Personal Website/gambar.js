@@ -27,11 +27,6 @@ const GAMBAR = {
     logoSmp: 'tutwuri.webp',
     logoSmk: 'logo-smk.webp',
 
-    // Education: foto latar saat kartu diklik
-    latarSd:  'bgr-sdn.jpg',
-    latarSmp: 'bgr-smp.jpg',
-    latarSmk: 'bgr.smk.jpg',
-
     // Sertifikat
     sertifikat1: 'certificate-coursera1.webp',
     sertifikat2: 'certificate-coursera2.webp',

@@ -1298,7 +1298,7 @@ function createLanyard(container, options) {
     };
     document.addEventListener('visibilitychange', onVisibility);
     // animasi dijeda selama pop-up About terbuka, supaya scroll pop-up ringan
-    document.getElementById('about-pop')?.addEventListener('toggle', event => {
+    document.getElementById('about-popup')?.addEventListener('toggle', event => {
       covered = event.newState === 'open';
       if (covered) {
         cancelAnimationFrame(raf);

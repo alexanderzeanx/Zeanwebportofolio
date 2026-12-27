@@ -98,7 +98,7 @@ const navSections = navLinks
 
 function setActiveNav(id) {
     navLinks.forEach((a) => {
-        a.classList.toggle('active', a.getAttribute('href') === `#${id}`);
+        a.classList.toggle('is-active', a.getAttribute('href') === `#${id}`);
     });
 }
 
@@ -129,28 +129,34 @@ navLinks.forEach((a) => {
 });
 
 /* ==========================================================================
-   EDUCATION SECTION - klik kartu untuk menampilkan foto sekolah
+   EDUCATION SECTION - klik kartu untuk menampilkan detail
    Klik kartu yang sama sekali lagi untuk menutup.
    ========================================================================== */
 
 const eduCards = document.querySelectorAll('.education__card');
-const eduBackgrounds = document.querySelectorAll('.education__bg');
 
-eduCards.forEach((card) => {
-    card.addEventListener('click', () => {
-        const open = card.getAttribute('aria-pressed') !== 'true';
-        eduCards.forEach((c) => c.setAttribute('aria-pressed', String(open && c === card)));
-        eduBackgrounds.forEach((bg) => {
-            bg.classList.toggle('is-active', open && bg.dataset.school === card.dataset.school);
-        });
+function setEduCard(target, open) {
+    eduCards.forEach((card) => {
+        const expanded = open && card === target;
+        const button = card.querySelector('.education__more');
+        card.classList.toggle('is-expanded', expanded);
+        button.setAttribute('aria-expanded', String(expanded));
+        button.textContent = expanded ? 'Tutup Detail' : 'Lebih Detail';
     });
+}
+
+// klik di mana saja pada kartu (termasuk tombolnya) membuka / menutup detail
+eduCards.forEach((card) => {
+    card.addEventListener('click', () => setEduCard(card, !card.classList.contains('is-expanded')));
+    // tinggi timeline berubah setelah animasi selesai, jadi garisnya dihitung ulang
+    card.addEventListener('transitionend', () => updateEduTimelineFill());
 });
 
 /* Garis timeline vertikal terisi mengikuti scroll,
-   dan kartu "edu-reveal" baru muncul saat garis menyentuh titiknya */
-const eduTrackFill = document.getElementById('edutrackfill');
+   dan kartu "education__item--reveal" baru muncul saat garis menyentuh titiknya */
+const eduTrackFill = document.getElementById('education-track-fill');
 const eduTrack = document.querySelector('.education__trackline');
-const eduRevealItems = document.querySelectorAll('.edu-reveal');
+const eduRevealItems = document.querySelectorAll('.education__item--reveal');
 
 function updateEduTimelineFill() {
     if (!eduTrackFill || !eduTrack) return;
@@ -173,7 +179,9 @@ function updateEduTimelineFill() {
         const dotPercent = dotOffset / trackHeight;
 
         // Kartu muncul persis saat ujung garis menyentuh titiknya
-        item.classList.toggle('is-revealed', dotPercent <= clamped);
+        // saat ada kartu terbuka, kartu yang sudah muncul tidak disembunyikan lagi
+        const keep = item.classList.contains('is-revealed') && document.querySelector('.education__card.is-expanded');
+        item.classList.toggle('is-revealed', Boolean(keep) || dotPercent <= clamped);
     });
 }
 
@@ -186,18 +194,18 @@ updateEduTimelineFill(); // set state awal saat halaman dimuat
    - Kartu besar   : sertifikat yang aktif
    - Kartu preview : gambar kecil + deskripsi sertifikat yang sedang dipilih
    - Slider        : tombol panah, thumbnail, tombol keyboard <- ->, geser di HP
-   Data diambil dari <li> di dalam #cert-data (lihat Index.html).
+   Data diambil dari <li> di dalam #certificate-data (lihat Index.html).
    ========================================================================== */
 
-const certRoot = document.getElementById('cert-slider');
+const certRoot = document.getElementById('certificate-slider');
 
 if (certRoot) {
-    const items = Array.from(certRoot.querySelectorAll('#cert-data li')).map((li) => ({ ...li.dataset }));
+    const items = Array.from(certRoot.querySelectorAll('#certificate-data li')).map((li) => ({ ...li.dataset }));
 
     if (items.length) {
-        const mainBox = document.getElementById('cert-main');
-        const prevBox = document.getElementById('cert-preview');
-        const thumbsEl = document.getElementById('cert-thumbs');
+        const mainBox = document.getElementById('certificate-main');
+        const prevBox = document.getElementById('certificate-preview');
+        const thumbsEl = document.getElementById('certificate-thumbs');
         const stepBtns = certRoot.querySelectorAll('[data-cert-step]');
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         const total = items.length;
@@ -208,7 +216,7 @@ if (certRoot) {
         // pasang gambar; kalau file tidak ada tampilkan kartu pengganti berisi nama
         function setImage(box, item) {
             const img = box.querySelector('img');
-            const fallback = box.querySelector('.education__cert-fallback');
+            const fallback = box.querySelector('.certificate__fallback');
             const fbText = fallback.querySelector('span');
             if (fbText) fbText.textContent = item.name || '';
 
@@ -231,9 +239,9 @@ if (certRoot) {
         function showPreview(index) {
             const item = items[index];
             setImage(prevBox, item);
-            certRoot.querySelector('.education__cardsecond-desc .education__cert-name').textContent = item.name || '';
-            certRoot.querySelector('.education__cardsecond-desc .education__cert-meta').textContent = item.meta || '';
-            certRoot.querySelector('.education__cardsecond-desc .education__cert-desc').textContent = item.desc || '';
+            certRoot.querySelector('.certificate__info .certificate__name').textContent = item.name || '';
+            certRoot.querySelector('.certificate__info .certificate__meta').textContent = item.meta || '';
+            certRoot.querySelector('.certificate__info .certificate__desc').textContent = item.desc || '';
         }
 
         function showCert(index, dir = 0) {
@@ -251,7 +259,7 @@ if (certRoot) {
 
             showPreview(current);
 
-            thumbsEl.querySelectorAll('.education__cert-thumb').forEach((t, i) => {
+            thumbsEl.querySelectorAll('.certificate__thumb').forEach((t, i) => {
                 const active = i === current;
                 t.setAttribute('aria-current', String(active));
                 if (active) {
@@ -271,7 +279,7 @@ if (certRoot) {
             const li = document.createElement('li');
             const btn = document.createElement('button');
             btn.type = 'button';
-            btn.className = 'education__cert-thumb';
+            btn.className = 'certificate__thumb';
             btn.setAttribute('aria-label', `Tampilkan ${item.name || 'sertifikat ' + (i + 1)}`);
             btn.setAttribute('aria-current', 'false');
             btn.title = item.name || '';
@@ -556,11 +564,11 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
 });
 
 /* ---- Experience: slide gambar + tombol Lihat Semua ---- */
-document.querySelectorAll('.xp__media').forEach((media) => {
-    const track = media.querySelector('.xp__track');
-    const dots = media.querySelector('.xp__dots');
+document.querySelectorAll('.experience__media').forEach((media) => {
+    const track = media.querySelector('.experience__track');
+    const dots = media.querySelector('.experience__dots');
     const total = track.children.length;
-    if (total < 2) { media.querySelector('.xp__slider').style.display = 'none'; return; }
+    if (total < 2) { media.querySelector('.experience__slider').style.display = 'none'; return; }
     const current = () => Math.round(track.scrollLeft / track.clientWidth) || 0;
     const go = (i) => track.scrollTo({ left: ((i + total) % total) * track.clientWidth, behavior: 'smooth' });
     for (let i = 0; i < total; i++) {
@@ -577,8 +585,8 @@ document.querySelectorAll('.xp__media').forEach((media) => {
 });
 
 (() => {
-    const button = document.querySelector('.xp__all');
-    const extra = [...document.querySelectorAll('.xp__card')].slice(2);
+    const button = document.querySelector('.experience__toggle');
+    const extra = [...document.querySelectorAll('.experience__card')].slice(2);
     if (!button || !extra.length) return;   // tombol hanya muncul kalau pengalaman lebih dari 2
     button.hidden = false;
     extra.forEach((card) => card.hidden = true);
