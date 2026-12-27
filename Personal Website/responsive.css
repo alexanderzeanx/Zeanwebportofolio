@@ -455,6 +455,8 @@
 @media (max-width: 900px) {
     #about .aboutme__layout { flex-direction: column; flex-wrap: nowrap; align-items: center; }
     #about .aboutme__content, #about .aboutme__media { flex: none; width: 100%; }
+    #about .aboutme__media { order: -1; } /* foto di atas konten */
+    #about .aboutme__photo { left: 50%; translate: -50% 0; } /* foto di tengah */
     #about .aboutme__layout .ab-head { flex: none; width: 100%; }
 }
 
