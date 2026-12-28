@@ -1,0 +1,809 @@
+/* ==========================================================================
+   RESPONSIVE.CSS
+   Aturan untuk tablet, HP, dan kondisi layar lain. Dimuat SETELAH mainstyle.css.
+   Urutan section sama dengan mainstyle.css.
+
+   1. PRELOADER
+   2. NAVIGASI
+   3. HERO
+   4. ABOUT
+   5. POP-UP CV
+   6. EXPERIENCE
+   7. EDUCATION
+   8. CERTIFICATE
+   9. PROJECT
+   10. CONTACT
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. PRELOADER
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    .preloader__typing {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .preloader__typing::before {
+        font-family: var(--font-mono);
+        font-size: clamp(1.25rem, 8vw, 3rem);
+        font-weight: 700;
+        line-height: 1.3;
+        letter-spacing: 0;
+        color: white;
+        white-space: nowrap;
+        overflow: hidden;
+        width: 0;
+        content: "<Wellcome To My";
+        animation: preloader-line-1 1.7s steps(15) 1s forwards;
+    }
+
+    .preloader__typing::after {
+        font-family: var(--font-mono);
+        font-size: clamp(1.25rem, 8vw, 3rem);
+        font-weight: 700;
+        line-height: 1.3;
+        letter-spacing: 0;
+        color: white;
+        white-space: nowrap;
+        overflow: hidden;
+        width: 0;
+        content: "Portofolio>";
+        animation: preloader-line-2 1.2s steps(11) 2.7s forwards;
+    }
+}
+
+
+/* ==========================================================================
+   2. NAVIGASI
+   ========================================================================== */
+
+@media (max-width: 1100px) {
+    .nav__logo {
+        margin-left: 10px;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .nav__menu ul {
+        margin-right: 3vh;
+    }
+}
+
+@media (min-width: 901px) and (max-width: 1100px) {
+    .nav__inner {
+        width: 94%;
+    }
+
+    .nav__logo {
+        margin-left: 20px;
+        white-space: nowrap;
+    }
+
+    .nav__menu ul {
+        margin: 0;
+        padding: 0;
+    }
+
+    .nav__menu ul li a i {
+        display: none;
+    }
+}
+
+@media (max-width: 900px) {
+    .nav__inner {
+        flex-wrap: wrap;
+        align-items: center;
+        row-gap: 0;
+        overflow-y: auto;
+        width: calc(100% - 80px);
+        height: auto;
+        max-height: calc(100dvh - 24px);
+        padding: 8px 10px 8px 20px;
+        border-radius: 22px;
+        transition-duration: 0.5s;
+        margin-left: auto;
+        margin-right: 40px;
+    }
+
+    .nav__inner.is-open {
+        background-color: rgba(0, 0, 0, 0.438);
+        width: min(280px, calc(100% - 24px));
+        margin-right: 40px;
+        margin-left: auto;
+    }
+
+    .nav__logo {
+        margin-left: 0;
+    }
+
+    .nav__toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 30px;
+        color: white;
+        font-size: 1.1rem;
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 10px;
+        cursor: pointer;
+        transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .nav__toggle:hover {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: white;
+    }
+
+    .nav__toggle:active {
+        transform: scale(0.95);
+    }
+
+    .nav__toggle:focus-visible {
+        outline: 2px solid rgb(153, 133, 255);
+        outline-offset: 3px;
+    }
+
+    .nav__inner .nav__menu {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: 0fr;
+        flex: 0 0 100%;
+        margin-right: 0;
+        padding-top: 0;
+        opacity: 0;
+        visibility: hidden;
+        transition: grid-template-rows 0.4s ease, padding-top 0.4s ease, opacity 0.3s ease, visibility 0.4s;
+    }
+
+    .nav__inner.is-open .nav__menu {
+        grid-template-rows: 1fr;
+        padding-top: 0.5rem;
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .nav__menu.reveal {
+        transform: none;
+    }
+
+    .nav__menu ul {
+        flex-direction: column;
+        gap: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0 10px 0 0;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .nav__menu ul li {
+        opacity: 1;
+        animation: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .nav__link {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0.5rem 0;
+        font-size: var(--text-sm);
+    }
+
+    .nav__link::after {
+        bottom: 6px;
+    }
+
+    #nav {
+        height: auto;
+        top: 0;
+        left: 0;
+        padding-top: max(12px, env(safe-area-inset-top));
+    }
+}
+
+@media (max-width: 360px) {
+    .nav__logo {
+        font-size: var(--text-lg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav__toggle {
+        transition: none;
+    }
+
+    .nav__inner {
+        transition: none;
+    }
+
+    .nav__inner .nav__menu {
+        transition: none;
+    }
+}
+
+
+/* ==========================================================================
+   3. HERO
+   ========================================================================== */
+
+@media (min-width: 1700px) {
+    .hero__layout {
+        margin-left: calc((100% - 1040px) / 2);
+    }
+}
+
+@media (min-width: 901px) {
+    #hero .hero__layout {
+        margin-top: 24vh;
+    }
+
+    #hero .hero__layout > .hero__content {
+        flex-basis: 720px;
+    }
+}
+
+@media (max-width: 1280px) {
+    .hero__layout {
+        column-gap: 8rem;
+    }
+}
+
+@media (max-width: 1100px) {
+    .hero__layout {
+        column-gap: 4rem;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 1100px) {
+    .hero__layout > .hero__content {
+        padding-left: clamp(1.25rem, 3vw, 2.5rem);
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .hero__layout {
+        margin-left: 6vh;
+        margin-top: 24vh;
+        width: calc(100% - 12vh);
+    }
+
+    .hero__layout > .hero__content {
+        flex: 1 1 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero__layout {
+        display: flex;
+        flex-direction: column;
+        margin-left: 0;
+        margin-top: max(6rem, 10vh);
+        padding: 0 1.25rem;
+        row-gap: 1.75rem;
+    }
+
+    .hero__layout > .hero__content {
+        flex: none;
+        align-items: center;
+    }
+
+    .hero__description {
+        font-size: var(--text-base);
+    }
+
+    .hero__content {
+        order: 1;
+        width: 100%;
+        margin-top: 0;
+    }
+
+    .hero__title {
+        text-align: center;
+    }
+
+    .hero__subtitle {
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    /* teks rata tengah: justify membuat jarak antar kata renggang di layar sempit */
+    .hero__description span {
+        text-align: center;
+    }
+
+    .hero__layout {
+        padding: 0 1rem;
+    }
+
+    .hero__description {
+        font-size: var(--text-base);
+        text-align: center;
+    }
+}
+
+@media (min-width: 901px) and (max-height: 700px) {
+    .hero__layout {
+        margin-top: 8rem;
+    }
+}
+
+@media (max-width: 1024px) {
+    .hero__layout > .hero__content {
+        translate: 0 -10vh;
+    }
+}
+
+
+/* ==========================================================================
+   4. ABOUT
+   ========================================================================== */
+
+@media (min-width: 1025px) {
+    #about .about__content {
+        flex-basis: 0;
+    }
+
+    #about .about__media {
+        flex-basis: 0;
+        align-self: stretch;
+    }
+
+    #about .about__headline {
+        white-space: nowrap;
+        font-size: var(--text-2xl);
+    }
+
+    #about .about__visual {
+        height: 100%;
+    }
+
+    #about .about__photo-card {
+        height: 100%;
+    }
+
+    #about .about__photo {
+        height: 100%;
+        bottom: 0;
+        margin-bottom: 0;
+    }
+}
+
+@media (max-width: 1024px) {
+    #about .about__layout {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: center;
+    }
+
+    #about .about__content {
+        flex: none;
+        width: 100%;
+    }
+
+    #about .about__media {
+        order: -1; /* foto di atas konten */
+        flex: none;
+        width: 100%;
+    }
+
+    #about .about__layout .about__content--head {
+        flex: none;
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    #about {
+        padding: 7rem 6vw 4rem;
+        gap: 3.5rem;
+    }
+
+    .about__visual {
+        width: min(80%, 340px);
+    }
+
+    .about__photo-card {
+        height: min(425px, 90vw);
+    }
+}
+
+@media (max-width: 480px) {
+    #about {
+        padding: 6rem 5vw 3rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about__photo {
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
+
+/* ==========================================================================
+   5. POP-UP CV
+   ========================================================================== */
+
+@media (max-width: 600px) {
+    .cv-head {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 3.25rem;
+    }
+
+    .about-popup__avatar {
+        width: 72px;
+        height: 72px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-popup {
+        transition: none !important;
+    }
+
+    .about-popup::backdrop {
+        transition: none !important;
+    }
+}
+
+
+/* ==========================================================================
+   6. EXPERIENCE
+   ========================================================================== */
+
+@media (min-width: 901px) {
+    .experience__card {
+        align-items: stretch;
+    }
+
+    #experience .experience__text {
+        flex-grow: 1.2;
+        align-self: flex-start;
+        margin-bottom: 52px;
+    }
+
+    .experience__media {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .experience__track {
+        flex: 1;
+        min-height: 0;
+        aspect-ratio: auto;
+    }
+
+    .experience__track img {
+        height: 0;
+        min-height: 100%;
+    }
+
+    .experience__slider {
+        height: 36px;
+    }
+
+    #experience .experience__place {
+        font-size: var(--text-lg);
+        line-height: 1.3;
+    }
+
+    .experience__focus {
+        font-size: var(--text-base);
+    }
+
+    #experience .experience__desc {
+        font-size: var(--text-base);
+        line-height: 1.8;
+    }
+}
+
+@media (max-width: 900px) {
+    .experience__card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1.5rem;
+    }
+
+    .experience__card:nth-child(even) {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1.5rem;
+    }
+
+    .experience__text {
+        flex: none;
+    }
+
+    .experience__media {
+        flex: none;
+    }
+}
+
+@media (max-width: 768px) {
+    #experience {
+        padding: 4rem 6vw;
+    }
+}
+
+@media (max-width: 480px) {
+    #experience .experience__desc {
+        text-align: left;
+    }
+}
+
+
+/* ==========================================================================
+   7. EDUCATION
+   ========================================================================== */
+
+@media (min-width: 901px) {
+    #education {
+        scroll-margin-top: 0;
+    }
+
+    .education__main {
+        padding: 5rem 6vw 1rem;
+    }
+
+    .education__layout {
+        gap: clamp(0.75rem, 2vh, 2rem);
+    }
+
+    .education__intro {
+        gap: 0.35rem;
+    }
+
+    .education__card {
+        gap: 0.6rem;
+        padding: clamp(0.6rem, 1.6vh, 1.5rem) 1.25rem;
+    }
+
+    .education__card-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .education__card-name {
+        font-size: var(--text-lg);
+    }
+
+    .education__card-desc {
+        line-height: 1.4;
+    }
+}
+
+@media (max-width: 768px) {
+    .education__trackline {
+        left: 8px;
+    }
+
+    .education__item::before {
+        left: 10px;
+    }
+
+    .education__item {
+        justify-content: flex-end;
+    }
+
+    .education__item:nth-child(even) {
+        justify-content: flex-end;
+    }
+
+    .education__card {
+        width: calc(100% - 2.5rem);
+        padding: 1.15rem;
+    }
+
+    .education__main {
+        padding: 6rem 6vw 3rem;
+    }
+
+    .education__layout {
+        gap: 2rem;
+    }
+
+    .education__timeline {
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .education__main {
+        padding: 5.5rem 5vw 2.5rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .education__card {
+        width: calc(100% - 2rem);
+    }
+}
+
+@media (max-width: 480px) {
+    .education__card-desc {
+        text-align: left;
+    }
+}
+
+
+/* ==========================================================================
+   8. CERTIFICATE
+   ========================================================================== */
+
+@media (max-width: 900px) {
+    .certificate {
+        height: auto;
+        padding: 2.5rem 0;
+    }
+
+    .certificate__header {
+        height: auto;
+    }
+
+    .certificate__layout {
+        height: auto;
+        width: 90%;
+        max-width: 680px;
+        flex-direction: column;
+    }
+
+    .certificate__step {
+        width: 44px;
+        height: 44px;
+    }
+
+    .certificate__photo {
+        object-fit: contain;
+    }
+
+    .certificate__main {
+        width: 100%;
+        height: auto;
+        padding: 0.5rem 0;
+    }
+
+    .certificate__side {
+        width: 100%;
+        height: auto;
+        gap: 1rem;
+    }
+
+    .certificate__main-image {
+        height: auto;
+        aspect-ratio: 4 / 3;
+        max-height: 70dvh;
+    }
+
+    .certificate__preview {
+        height: auto;
+        padding: 0.75rem 0;
+    }
+
+    .certificate__preview-image {
+        height: auto;
+        aspect-ratio: 16 / 10;
+    }
+
+    .certificate__info {
+        height: auto;
+        max-height: 14rem;
+    }
+
+    .certificate__slider {
+        height: auto;
+        padding: 0.6rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .certificate__layout {
+        width: 92%;
+    }
+
+    .certificate__info {
+        max-height: 12rem;
+    }
+}
+
+@media (min-width: 901px) and (max-height: 700px) {
+    .certificate {
+        height: auto;
+        padding: 3rem 0;
+    }
+
+    .certificate__header {
+        height: auto;
+    }
+
+    .certificate__layout {
+        height: 34rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .certificate__photo {
+        transition: none;
+    }
+
+    .certificate__step {
+        transition: none;
+    }
+
+    .certificate__thumb {
+        transition: none;
+    }
+}
+
+@media (max-width: 1100px) {
+    .certificate__preview-image {
+        display: none;
+    }
+}
+
+@media (min-width: 901px) and (max-width: 1100px) {
+    .certificate__info {
+        height: 90%;
+    }
+}
+
+
+/* ==========================================================================
+   9. PROJECT
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    #project {
+        padding: 6rem 1.25rem 4rem;
+    }
+
+    .project__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project__card {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .project__thumb img {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+
+/* ==========================================================================
+   10. CONTACT
+   ========================================================================== */
+
+@media (max-width: 900px) {
+    #contact {
+        padding: 6rem 6vw 1.5rem;
+    }
+
+    .contact__layout {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2.5rem;
+    }
+
+    .contact__list {
+        flex: none;
+        align-self: center;
+        width: 100%;
+        max-width: 560px;
+    }
+}
