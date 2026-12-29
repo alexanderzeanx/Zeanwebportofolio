@@ -1,0 +1,163 @@
+.nav__theme {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+}
+.nav__theme i.fa-solid { margin: 0; background: transparent; }
+.nav__theme:hover { border-color: white; }
+.nav__theme:focus-visible { outline: 2px solid rgb(153, 133, 255); outline-offset: 3px; }
+.nav__lang-item { gap: 10px; }
+
+/* ===== TEMA GELAP ===== */
+html[data-tema="gelap"] { color-scheme: dark; }
+html[data-tema="gelap"] body { background: rgb(18, 15, 34); color: rgb(235, 232, 250); }
+
+/* judul dan teks utama */
+html[data-tema="gelap"] :is(.about__content, #experience, #education, #project, #contact, .project-modal, .education__card, .education__card-period, .contact__link) { color: rgb(235, 232, 250); }
+
+/* teks pendukung */
+html[data-tema="gelap"] :is(.about__text, .project__intro-text, .project__year, .project__card-desc, .project__tags li, .contact__text, .contact__label, .contact__footer) { color: rgb(190, 184, 220); }
+
+/* teks aksen */
+html[data-tema="gelap"] :is(.contact__subtitle, .certificate__meta) { color: rgb(172, 156, 255); }
+html[data-tema="gelap"] :is(.contact__title-accent) { background-image: linear-gradient(to right, rgb(150, 135, 255), rgb(205, 190, 255)); }
+
+/* kartu */
+html[data-tema="gelap"] :is(.education__card, .certificate__main, .certificate__preview, .certificate__slider, .project__card, .contact__status, .contact__link) { background: rgba(255, 255, 255, 0.07); }
+html[data-tema="gelap"] :is(.contact__link):hover { background: rgba(255, 255, 255, 0.13); }
+html[data-tema="gelap"] .project-modal { background: rgb(28, 23, 52); }
+html[data-tema="gelap"] :is(.project-modal__card, .certificate__info, .certificate__step, .certificate__thumb, .project__chip) { background-color: rgb(40, 34, 70); color: rgb(235, 232, 250); }
+
+/* ===== ABOUT & EXPERIENCE GELAP ===== */
+html[data-tema="gelap"] :is(#about .about__content, .experience__role .experience__date, #about .about__contact a) { color: rgb(235, 232, 250); }
+html[data-tema="gelap"] #about .about__text { color: rgb(190, 184, 220); }
+html[data-tema="gelap"] :is(#about .about__button, #about .about__name i, #about .about__focus-icon) { color: rgb(172, 156, 255); }
+html[data-tema="gelap"] #about .about__button { border-color: rgb(172, 156, 255); }
+html[data-tema="gelap"] :is(#about .about__button:hover, #about .about__focus-icon) { background: rgba(172, 156, 255, 0.16); }
+html[data-tema="gelap"] .experience__role { color: rgb(172, 156, 255); }
+html[data-tema="gelap"] .experience__toggle { background: rgb(235, 232, 250); color: rgb(28, 23, 52); }
+html[data-tema="gelap"] .experience__track { background: rgba(255, 255, 255, 0.07); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4); }
+html[data-tema="gelap"] .experience__slider > button { background: rgb(40, 34, 70); color: rgb(235, 232, 250); }
+html[data-tema="gelap"] .experience__dots button { background: rgba(172, 156, 255, 0.3); }
+html[data-tema="gelap"] .experience__dots button[aria-current="true"] { background: rgb(172, 156, 255); }
+
+/* pop-up deskripsi diri */
+html[data-tema="gelap"] .cv-label { color: rgb(172, 156, 255); }
+html[data-tema="gelap"] .cv-print { background: rgb(235, 232, 250); color: rgb(28, 23, 52); }
+html[data-tema="gelap"] .about-popup { background: linear-gradient(160deg, rgb(38, 32, 68), rgb(22, 18, 42)); color: rgb(235, 232, 250); border-color: rgba(255, 255, 255, 0.15); }
+html[data-tema="gelap"] .about-popup::backdrop { background: rgba(0, 0, 0, 0.7); }
+html[data-tema="gelap"] .about-popup__close { background: rgb(40, 34, 70); color: rgb(235, 232, 250); }
+
+/* ===== PROJECT GELAP ===== */
+/* gambar kartu dibuat sedikit lebih gelap; ubah angka brightness untuk mengatur */
+html[data-tema="gelap"] .project__thumb img { filter: brightness(0.7); }
+html[data-tema="gelap"] .project__card { border-color: rgba(255, 255, 255, 0.08); }
+html[data-tema="gelap"] .project__role { color: rgb(172, 156, 255); }
+html[data-tema="gelap"] #project .project__card-desc,
+html[data-tema="gelap"] .project__tags li { color: rgb(190, 184, 220); }
+html[data-tema="gelap"] :is(.project__detail, .project__repo) { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.15); color: rgb(235, 232, 250); }
+
+
+/* ikon yang dipilih tetap ungu di tema gelap */
+
+
+/* ===== HERO GELAP ===== */
+html[data-tema="gelap"] #hero { background: linear-gradient(to right, rgb(5, 4, 18), rgb(30, 23, 62)); }
+html[data-tema="gelap"] #hero::after { opacity: 0.55; }
+
+/* ===== ANIMASI TOMBOL ===== */
+/* penanda ID/EN bergeser */
+.nav__lang { position: relative; }
+.nav__lang::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 3px;
+    width: calc(50% - 4px);
+    border-radius: 999px;
+    background: rgb(135, 117, 236);
+    transition: transform .4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+html[lang="en"] .nav__lang::before { transform: translateX(calc(100% + 2px)); }
+.nav__lang > span { position: relative; min-width: 32px; text-align: center; }
+
+/* bulan dan matahari berputar bergantian */
+.nav__theme i.fa-solid,
+html[data-tema="gelap"] .nav__theme i.fa-solid {
+    display: inline-block;
+    grid-area: 1 / 1;
+    transition: transform .5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity .3s ease;
+}
+/* ikon = tema yang sedang dipakai: matahari (terang), bulan (gelap) */
+.nav__theme i.fa-moon,
+html[data-tema="gelap"] .nav__theme i.fa-sun { opacity: 0; transform: rotate(-180deg) scale(0); }
+html[data-tema="gelap"] .nav__theme i.fa-moon { opacity: 1; transform: none; }
+
+.nav__lang:active, .nav__theme:active { scale: 0.92; }
+
+/* lama transisi seluruh halaman */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .5s; }
+
+/* ganti tema: warna baru menyebar melingkar dari tombol */
+html.ganti-tema::view-transition-old(root),
+html.ganti-tema::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.ganti-tema::view-transition-new(root) { animation: tema-lingkar .55s cubic-bezier(0.4, 0, 0.2, 1) both; }
+
+/* transisi lain dimatikan sebentar supaya tidak membebani animasi lingkaran */
+html.ganti-tema *:not(.nav__theme i),
+html.ganti-tema *::before,
+html.ganti-tema *::after { transition: none !important; }
+
+@keyframes tema-lingkar {
+    from { clip-path: circle(0 at var(--tema-x) var(--tema-y)); }
+    to   { clip-path: circle(var(--tema-r) at var(--tema-x) var(--tema-y)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav__lang::before, .nav__theme i.fa-solid { transition: none !important; }
+}
+
+/* ===== WARNA HOVER SEMUA TOMBOL ===== */
+/* Ubah warnanya cukup di dua blok ini */
+:root {
+    --hover-latar: #d8d4ee;          /* tema terang */
+    --hover-teks: #1e183c;
+    --hover-garis: #1e183c;
+}
+html[data-tema="gelap"] {
+    --hover-latar: rgb(172, 156, 255);   /* tema gelap */
+    --hover-teks: rgb(28, 23, 52);
+    --hover-garis: rgb(205, 190, 255);
+}
+
+/* !important supaya menang atas aturan warna hover yang lama */
+@media (hover: hover) {
+    :is(.preloader__button, .nav__toggle, .nav__theme, .about__button, .cv-print, .about-popup__close,
+        .experience__filter, .experience__toggle, .experience__slider > button, .education__more,
+        .certificate__step, .project__detail, .project__repo, .project-modal__close):hover {
+        background: var(--hover-latar) !important;
+        color: var(--hover-teks) !important;
+        border-color: var(--hover-garis) !important;
+    }
+
+    /* tombol Download CV: warna mengisi dari kiri */
+    .hero__button::before { background-color: var(--hover-latar); }
+    .hero__button:hover { color: var(--hover-teks); border-color: var(--hover-garis); }
+
+    /* tombol ID/EN, titik slider, dan thumbnail: cukup penanda dan garisnya */
+    .nav__lang:hover { border-color: var(--hover-latar); }
+    .nav__lang:hover::before { background: var(--hover-latar); }
+    .nav__lang:hover > span[data-kode="id"],
+    html[lang="en"] .nav__lang:hover > span[data-kode="en"] { color: var(--hover-teks); }
+    html[lang="en"] .nav__lang:hover > span[data-kode="id"] { color: white; }
+    .experience__dots button:hover { background: var(--hover-garis) !important; }
+    .certificate__thumb:hover { border-color: var(--hover-garis) !important; }
+}

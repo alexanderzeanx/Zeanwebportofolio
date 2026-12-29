@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zean Portofolio Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="mainstyle.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link rel="stylesheet" href="bahasa.css">
+    <link rel="stylesheet" href="tema.css">
+    <script src="tema.js"></script>
+    <link rel="stylesheet" href="lanyard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <script src="gambar.js" defer></script>
+    <script src="mainscript.js" defer></script>
+    <script src="sorot.js" defer></script>
+    <script src="bahasa.js" defer></script>
+    <script src="lanyard-config.js" defer></script>
+    <script src="lanyard.js" defer></script>
+    <script src="intro.js" defer></script>
+    <script src="revealsection.js" defer></script>
+</head>
+<body>
+
+    <!-- ==================== PRELOADER ==================== -->
+    <section id="preloader">
+        <div class="preloader__intro">
+            <svg class="preloader__draw preloader__draw--lebar" viewBox="0 0 1000 100" role="img" aria-label="Welcome To My Portofolio">
+                <text x="500" y="68">&lt;Welcome To My Portofolio&gt;</text>
+            </svg>
+            <svg class="preloader__draw preloader__draw--sempit" viewBox="0 0 400 160" role="img" aria-label="Welcome To My Portofolio">
+                <text x="200" y="65">&lt;Welcome To My</text>
+                <text x="200" y="135">Portofolio&gt;</text>
+            </svg>
+        </div>
+    </section>
+    <section id="content">
+
+        <!-- ==================== NAVIGASI ==================== -->
+        <nav id="nav">
+            <div class="nav__inner">
+                <div class="nav__logo">
+                    Zean Portofolio
+                </div>
+                <button type="button" class="nav__toggle" id="nav-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="nav-menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="nav__menu reveal" id="nav-menu">
+                    <ul>
+                        <li><a class="nav__link" href="#hero"><i class="fa-solid fa-house"></i>Home</a></li>
+                        <li><a class="nav__link" href="#about"><i class="fa-solid fa-circle-info"></i>About</a></li>
+                        <li><a class="nav__link" href="#experience"><i class="fa-solid fa-briefcase"></i>Experience</a></li>
+                        <li><a class="nav__link" href="#education"><i class="fa-solid fa-graduation-cap"></i>Education</a></li>
+                        <li><a class="nav__link" href="#project"><i class="fa-solid fa-diagram-project"></i>Project</a></li>
+                        <li><a class="nav__link" href="#contact"><i class="fa-solid fa-circle-user"></i>Contact</a></li>
+                        <li class="nav__lang-item"><button type="button" class="nav__lang"><span data-kode="id">ID</span><span data-kode="en">EN</span></button><button type="button" class="nav__theme" aria-label="Ganti tema"><i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i></button></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- ==================== HERO ==================== -->
+        <section id="hero">
+            <div class="hero__lanyard" id="hero-lanyard">
+                <!-- foto cadangan, tampil kalau lanyard gagal dimuat -->
+            </div>
+            <div class="hero__layout">
+                <div class="hero__content">
+                    <div class="hero__title">
+                        <span class="hero__greeting">Halo, saya</span>
+                        <span class="hero__name">Alexander Zean</span>
+                    </div>
+                    <div class="hero__subtitle">
+                        <span class="hero__subtitle-label">Berkarir di bidang</span>
+                        <span class="hero__subtitle-text"></span>
+                    </div>
+                    <div class="hero__description">
+                        <span>
+                            Fresh graduate lulusan Akuntansi dengan pemahaman mengenai prinsip dasar akuntansi dan
+                            pelaporan keuangan serta memiliki minat di bidang keuangan
+                        </span>
+                    </div>
+                    <button class="hero__button">
+                        <i class="fa-solid fa-download"></i> Download My CV
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ABOUT ==================== -->
+        <section id="about">
+            <!-- scroll ke bawah = panel bergeser ke kiri (lihat mainscript.js) -->
+            <div class="about__pin">
+                <div class="about__track">
+                    <div class="about__panel">
+            <div class="about__layout">
+
+                <div class="about__content about__content--head reveal">
+                    <p class="about__eyebrow">Tentang Saya</p>
+                    <h2 class="about__headline">Fresh Graduate Teliti. Lulusan SMK Akuntansi.</h2>
+                </div>
+
+                <!-- ===== KIRI: TEKS ===== -->
+                <div class="about__content reveal">
+
+                    <div class="about__identity">
+                        <p class="about__name">Alexander Zean <i class="fa-solid fa-circle-check" aria-hidden="true"></i></p>
+                        <dl class="about__stats">
+                            <div>
+                                <dt>Jurusan</dt>
+                                <dd>Akuntansi</dd>
+                            </div>
+                            <div>
+                                <dt>Lulus</dt>
+                                <dd>2027</dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <p class="about__text">
+                        Lulusan Akuntansi SMKN 1 Rongawi. Memiliki minat pada pelaporan keuangan,
+                        pencatatan transaksi, dan analisis data. Senang mempelajari hal baru,
+                        bekerja dalam tim, serta berkontribusi di lingkungan kerja yang profesional.
+                    </p>
+
+                    <button type="button" class="about__button" popovertarget="about-popup">Lebih Detail</button>
+
+                    <p class="about__contact">Ingin tahu lebih lanjut? <a href="#contact">Hubungi saya</a></p>
+
+                    <p class="about__eyebrow about__eyebrow--focus">Fokus Saat Ini</p>
+                    <ul class="about__focus">
+                        <li>
+                            <span class="about__focus-icon"><i class="fa-solid fa-receipt"></i></span>
+                            <span><strong>Pencatatan Transaksi</strong><small>Jurnal &amp; Bukti Transaksi</small></span>
+                        </li>
+                        <li>
+                            <span class="about__focus-icon"><i class="fa-solid fa-file-invoice-dollar"></i></span>
+                            <span><strong>Pelaporan Keuangan</strong><small>Laporan &amp; Ketelitian</small></span>
+                        </li>
+                        <li>
+                            <span class="about__focus-icon"><i class="fa-solid fa-chart-column"></i></span>
+                            <span><strong>Analisis Data</strong><small>Excel &amp; Visualisasi</small></span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- ===== KANAN: FOTO ===== -->
+                <div class="about__media">
+                    <div class="about__visual reveal">
+                        <div class="about__photo-card">
+                            <img data-gambar="fotoAbout" alt="Foto Alexander Zean" class="about__photo" loading="lazy" decoding="async">
+                        </div>
+                    </div>
+                </div>
+            </div>
+                    </div>
+
+                    <div class="about__panel skills">
+                        <header>
+                            <h2 class="skills__title">SKILLS</h2>
+                            <p class="skills__intro">Software yang saya gunakan untuk pencatatan, pengolahan data, dan dokumen.</p>
+                        </header>
+                        <ul class="skills__list">
+                            <li class="skills__item" tabindex="0">
+                                <span class="skills__logo" data-huruf="X"><img data-gambar="logoExcel" alt="" onerror="this.remove()"></span>
+                                <strong>Microsoft Excel</strong>
+                                <div class="skills__desc"><p>Menginput, mengolah, dan memvisualisasikan data.</p></div>
+                            </li>
+                            <li class="skills__item" tabindex="0">
+                                <span class="skills__logo" data-huruf="W"><img data-gambar="logoWord" alt="" onerror="this.remove()"></span>
+                                <strong>Microsoft Word</strong>
+                                <div class="skills__desc"><p>Menyusun dan merapikan dokumen kerja.</p></div>
+                            </li>
+                            <li class="skills__item" tabindex="0">
+                                <span class="skills__logo" data-huruf="M"><img data-gambar="logoMyob" alt="" onerror="this.remove()"></span>
+                                <strong>MYOB Accounting</strong>
+                                <div class="skills__desc"><p>Mencatat transaksi dan menyusun laporan keuangan.</p></div>
+                            </li>
+                            <li class="skills__item" tabindex="0">
+                                <span class="skills__logo" data-huruf="A"><img data-gambar="logoAccurate" alt="" onerror="this.remove()"></span>
+                                <strong>Accurate Online</strong>
+                                <div class="skills__desc"><p>Pembukuan dan pencatatan transaksi secara online.</p></div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== POP-UP DESKRIPSI DIRI ===== -->
+            <div id="about-popup" class="about-popup" popover role="dialog" aria-labelledby="about-popup-name">
+                <button type="button" class="cv-print" onclick="window.print()">Cetak / Simpan PDF</button>
+                <button type="button" class="about-popup__close" popovertarget="about-popup" popovertargetaction="hide" aria-label="Tutup"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                <div class="about-popup__body">
+                    <!-- ===== ISI CV: ubah teks di bawah ini sesuai CV Anda ===== -->
+                    <header class="cv-head">
+                        <img data-gambar="fotoAbout" alt="Foto Alexander Zean" class="about-popup__avatar">
+                        <div>
+                            <p class="cv-label">Curriculum Vitae</p>
+                            <h3 id="about-popup-name" class="cv-name">Alexander Zean</h3>
+                            <p class="cv-role">Fresh Graduate Akuntansi</p>
+                        </div>
+                    </header>
+
+                    <h5 class="cv-label">Ringkasan Profesional</h5>
+                    <p>Saya lulusan Akuntansi SMKN 1 Rongawi dengan pemahaman mengenai prinsip dasar akuntansi dan pelaporan keuangan. Saya memiliki minat di bidang keuangan, terutama pencatatan transaksi dan analisis data.</p>
+
+                    <h5 class="cv-label">Pendidikan &amp; Pengalaman</h5>
+                    <article class="cv-item">
+                        <div class="cv-item__top">
+                            <h4><span>Jurusan Akuntansi</span> · <small>SMKN 1 Rongawi</small></h4>
+                            <time>2024 - 2027</time>
+                        </div>
+                        <ul>
+                            <li>Mempelajari dasar-dasar akuntansi, laporan keuangan, dan pencatatan transaksi.</li>
+                        </ul>
+                    </article>
+                    <article class="cv-item">
+                        <div class="cv-item__top">
+                            <h4><span>Praktik Kerja Lapangan (PKL)</span> · <small>PT Pos Indonesia</small></h4>
+                            <time>2026 - 2027</time>
+                        </div>
+                        <ul>
+                            <li>Menginput data resi melalui aplikasi POS dan Excel.</li>
+                            <li>Menempelkan resi ke surat secara cepat dan tepat.</li>
+                        </ul>
+                    </article>
+
+                    <h5 class="cv-label">Keahlian</h5>
+                    <ul>
+                        <li>Microsoft Excel dan Microsoft Word</li>
+                        <li>MYOB Accounting dan Accurate Online</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== EXPERIENCE ==================== -->
+        <section id="experience">
+            <div class="experience__inner">
+                <header class="experience__head reveal">
+                    <div>
+                        <h2 class="experience__title">Pengalaman</h2>
+                    </div>
+                    <div class="experience__actions">
+                        <!-- klik = ganti antara pengalaman magang dan kerja -->
+                        <button type="button" class="experience__filter">
+                            <span class="experience__filter-teks">
+                                <span class="is-aktif" data-jenis="magang">Pengalaman Magang</span>
+                                <span data-jenis="kerja">Pengalaman Kerja</span>
+                            </span>
+                            <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" class="experience__toggle" aria-expanded="false" hidden>Lihat Semua Pengalaman</button>
+                    </div>
+                </header>
+
+                <!-- 1 pengalaman = 1 <li class="experience__card">. Posisi gambar bergantian otomatis.
+                     Tambah gambar: tambah <img data-gambar="..."> di .experience__track dan daftarkan di gambar.js. -->
+                <ul class="experience__list" data-jenis="magang">
+                    <li class="experience__card reveal">
+                        <div class="experience__text">
+                            <p class="experience__company"><img class="experience__logo" data-gambar="logoCompany1" alt=""><span>PT Pos Indonesia</span></p>
+                            <h3 class="experience__place">Sentral Layanan Pelanggan Korporat (SLPK)</h3>
+                            <p class="experience__role">Praktik Kerja Lapangan (PKL) <span class="experience__date">Desember 2026 — Maret 2027</span></p>
+                            <p class="experience__focus">Penginputan Data Resi &amp; Penempelan Resi</p>
+                            <p class="experience__desc">Mempelajari alur kerja harian, beradaptasi dengan lingkungan perusahaan, serta mengikuti instruksi pembimbing. Menginput data resi melalui aplikasi POS dan Excel untuk pembuatan resi, lalu menempelkan resi ke surat secara cepat dan tepat.</p>
+                        </div>
+                        <div class="experience__media">
+                            <div class="experience__track">
+                                <img data-gambar="pengalaman1a" alt="Foto kegiatan PKL 1">
+                                <img data-gambar="pengalaman1b" alt="Foto kegiatan PKL 2">
+                            </div>
+                            <div class="experience__slider">
+                                <button type="button" data-step="-1" aria-label="Gambar sebelumnya">&#8249;</button>
+                                <div class="experience__dots"></div>
+                                <button type="button" data-step="1" aria-label="Gambar berikutnya">&#8250;</button>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="experience__card reveal">
+                        <div class="experience__text">
+                            <p class="experience__company"><img class="experience__logo" data-gambar="logoCompany1" alt=""><span>PT Pos Indonesia</span></p>
+                            <h3 class="experience__place">Sentral Layanan Pelanggan Korporat (SLPK)</h3>
+                            <p class="experience__role">Praktik Kerja Lapangan (PKL) <span class="experience__date">Desember 2026 — Maret 2027</span></p>
+                            <p class="experience__focus">Penginputan Data Resi &amp; Penempelan Resi</p>
+                            <p class="experience__desc">Mempelajari alur kerja harian, beradaptasi dengan lingkungan perusahaan, serta mengikuti instruksi pembimbing. Menginput data resi melalui aplikasi POS dan Excel untuk pembuatan resi, lalu menempelkan resi ke surat secara cepat dan tepat.</p>
+                        </div>
+                        <div class="experience__media">
+                            <div class="experience__track">
+                                <img data-gambar="pengalaman1a" alt="Foto kegiatan PKL 1">
+                                <img data-gambar="pengalaman1b" alt="Foto kegiatan PKL 2">
+                            </div>
+                            <div class="experience__slider">
+                                <button type="button" data-step="-1" aria-label="Gambar sebelumnya">&#8249;</button>
+                                <div class="experience__dots"></div>
+                                <button type="button" data-step="1" aria-label="Gambar berikutnya">&#8250;</button>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="experience__card reveal">
+                        <div class="experience__text">
+                            <p class="experience__company"><img class="experience__logo" data-gambar="logoCompany1" alt=""><span>PT Pos Indonesia</span></p>
+                            <h3 class="experience__place">Sentral Layanan Pelanggan Korporat (SLPK)</h3>
+                            <p class="experience__role">Praktik Kerja Lapangan (PKL) <span class="experience__date">Desember 2026 — Maret 2027</span></p>
+                            <p class="experience__focus">Penginputan Data Resi &amp; Penempelan Resi</p>
+                            <p class="experience__desc">Mempelajari alur kerja harian, beradaptasi dengan lingkungan perusahaan, serta mengikuti instruksi pembimbing. Menginput data resi melalui aplikasi POS dan Excel untuk pembuatan resi, lalu menempelkan resi ke surat secara cepat dan tepat.</p>
+                        </div>
+                        <div class="experience__media">
+                            <div class="experience__track">
+                                <img data-gambar="pengalaman1a" alt="Foto kegiatan PKL 1">
+                                <img data-gambar="pengalaman1b" alt="Foto kegiatan PKL 2">
+                            </div>
+                            <div class="experience__slider">
+                                <button type="button" data-step="-1" aria-label="Gambar sebelumnya">&#8249;</button>
+                                <div class="experience__dots"></div>
+                                <button type="button" data-step="1" aria-label="Gambar berikutnya">&#8250;</button>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+
+                <!-- ===== PENGALAMAN KERJA: ganti teks contoh di bawah ===== -->
+                <ul class="experience__list" data-jenis="kerja" hidden>
+                    <li class="experience__card reveal">
+                        <div class="experience__text">
+                            <p class="experience__company"><img class="experience__logo" data-gambar="logoCompany2" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2788%27%20height%3D%2788%27%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%23c9bfe3%27/%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2750%25%27%20text-anchor%3D%27middle%27%20dominant-baseline%3D%27middle%27%20font-family%3D%27sans-serif%27%20font-size%3D%278%27%20fill%3D%27%233c32a0%27%3E%3C/text%3E%3C/svg%3E" alt=""><span>Nama Perusahaan</span></p>
+                            <h3 class="experience__place">Nama Divisi</h3>
+                            <p class="experience__role">Posisi Kerja <span class="experience__date">Bulan Tahun — Bulan Tahun</span></p>
+                            <p class="experience__focus">Tugas Utama</p>
+                            <p class="experience__desc">Tulis deskripsi singkat pekerjaan Anda di sini.</p>
+                        </div>
+                        <div class="experience__media">
+                            <div class="experience__track">
+                                <img data-gambar="kerja1a" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27800%27%20height%3D%27500%27%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%23c9bfe3%27/%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2750%25%27%20text-anchor%3D%27middle%27%20dominant-baseline%3D%27middle%27%20font-family%3D%27sans-serif%27%20font-size%3D%2750%27%20fill%3D%27%233c32a0%27%3EFoto%20kerja%201%3C/text%3E%3C/svg%3E" alt="Foto kegiatan kerja 1">
+                                <img data-gambar="kerja1b" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27800%27%20height%3D%27500%27%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%23c9bfe3%27/%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2750%25%27%20text-anchor%3D%27middle%27%20dominant-baseline%3D%27middle%27%20font-family%3D%27sans-serif%27%20font-size%3D%2750%27%20fill%3D%27%233c32a0%27%3EFoto%20kerja%202%3C/text%3E%3C/svg%3E" alt="Foto kegiatan kerja 2">
+                            </div>
+                            <div class="experience__slider">
+                                <button type="button" data-step="-1" aria-label="Gambar sebelumnya">&#8249;</button>
+                                <div class="experience__dots"></div>
+                                <button type="button" data-step="1" aria-label="Gambar berikutnya">&#8250;</button>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ==================== EDUCATION ==================== -->
+        <section id="education">
+            <div class="education__main">
+                <div class="education__layout">
+                    <header class="education__intro reveal">
+                        <h2 class="education__title"><i class="fa-solid fa-graduation-cap"></i> My Education</h2>
+                        <p class="education__desc">Perjalanan pendidikan saya dari sekolah dasar hingga SMK jurusan Akuntansi.</p>
+                    </header>
+                    <div class="education__track">
+                        <svg class="education__jalur" aria-hidden="true">
+                            <path class="education__jalur-dasar"/>
+                            <path class="education__jalur-isi"/>
+                        </svg>
+                        <ol class="education__timeline">
+                            <li class="education__item education__item--reveal">
+                                <div class="education__card" data-school="sd">
+                                    <span class="education__card-top">
+                                        <img class="education__card-icon" data-gambar="logoSd" alt="">
+                                        <span class="education__card-period">2015 - 2021</span>
+                                    </span>
+                                    <span class="education__card-name">SDN Rongawi</span>
+                                    <span class="education__card-desc">Fokus pendidikan dasar: membaca, menulis, berhitung, kedisiplinan.</span>
+                                </div>
+                            </li>
+                            <li class="education__item education__item--reveal">
+                                <div class="education__card" data-school="smp">
+                                    <span class="education__card-top">
+                                        <img class="education__card-icon" data-gambar="logoSmp" alt="">
+                                        <span class="education__card-period">2021 - 2024</span>
+                                    </span>
+                                    <span class="education__card-name">SMP Rongawi</span>
+                                    <span class="education__card-desc">Fokus pendidikan menengah pertama: wawasan umum, berpikir kritis, kerja sama tim.</span>
+                                </div>
+                            </li>
+                            <li class="education__item education__item--reveal">
+                                <div class="education__card" data-school="smk">
+                                    <span class="education__card-top">
+                                        <img class="education__card-icon" data-gambar="logoSmk" alt="">
+                                        <span class="education__card-period">2024 - 2027</span>
+                                    </span>
+                                    <span class="education__card-name">SMKN 1 Rongawi</span>
+                                    <span class="education__card-desc">Jurusan Akuntansi: dasar-dasar akuntansi, laporan keuangan, dan pencatatan transaksi.</span>
+                                    <div class="education__detail" id="education-detail-smk">
+                                        <div class="education__detail-inner">
+                                            <h3 class="education__detail-title">Yang Dipelajari</h3>
+                                            <ul class="education__detail-list">
+                                                <li>Dasar-dasar akuntansi, laporan keuangan, dan pencatatan transaksi.</li>
+                                                <li>Microsoft Excel dan Microsoft Word</li>
+                                                <li>MYOB Accounting dan Accurate Online</li>
+                                                <li>Praktik Kerja Lapangan (PKL) di PT Pos Indonesia</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <button type="button" class="education__more" aria-expanded="false" aria-controls="education-detail-smk">Lebih Detail</button>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            <div class="certificate" id="certificate-slider" role="group" aria-roledescription="carousel" aria-label="Sertifikat">
+                <div class="certificate__header">
+                    <h1>My Certificate</h1>
+                </div>
+                <div class="certificate__layout">
+                    <div class="certificate__main">
+                        <div class="certificate__main-image" id="certificate-main"></div>
+                    </div>
+                    <div class="certificate__side">
+                        <div class="certificate__preview">
+                            <div class="certificate__info" aria-live="polite">
+                                <h3 class="certificate__name"></h3>
+                                <p class="certificate__meta"></p>
+                                <p class="certificate__desc"></p>
+                            </div>
+                        </div>
+                        <div class="certificate__slider">
+                            <button type="button" class="certificate__step" data-cert-step="-1" aria-label="Sertifikat sebelumnya"><i class="fa-solid fa-chevron-left"></i></button>
+                            <ul class="certificate__thumbs" id="certificate-thumbs"></ul>
+                            <button type="button" class="certificate__step" data-cert-step="1" aria-label="Sertifikat berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <ul id="certificate-data" hidden>
+                    <li data-gambar="sertifikat1" data-name="Coursera Certificate" data-meta="Coursera · 2026" data-desc="Formulas, Functions, and References"></li>
+                    <li data-gambar="sertifikat2" data-name="Nama Sertifikat 2" data-meta="Penerbit · 2025" data-desc="Accounting : Principles of Financial Accounting"></li>
+                    <li data-gambar="sertifikat3" data-name="Nama Sertifikat 3" data-meta="Penerbit · 2026" data-desc="Tulis deskripsi singkat sertifikat ini: apa yang dipelajari atau dibuktikan."></li>
+                    <li data-gambar="sertifikat4" data-name="Nama Sertifikat 4" data-meta="Penerbit · 2026" data-desc="Tulis deskripsi singkat sertifikat ini: apa yang dipelajari atau dibuktikan."></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ==================== PROJECT ==================== -->
+        <section id="project">
+            <div class="project__layout">
+                <header class="project__intro reveal">
+                    <h2 class="project__title"><i class="fa-solid fa-diagram-project"></i> My Projects</h2>
+                </header>
+
+                <ul class="project__grid" id="project-grid"></ul>
+            </div>
+
+            <!-- ===== DATA PROJECT =====
+                 Satu <li> = satu project. Tambah / hapus / ubah <li> di sini,
+                 kartu akan menyesuaikan otomatis.
+                 data-gambar: nama gambar, file-nya diatur di gambar.js
+                 data-title : nama project
+                 data-kategori : label di atas gambar
+                 data-peran : baris kecil di atas judul
+                 data-tech  : daftar alat, pisahkan dengan koma
+                 data-live / data-repo : link hasil project / GitHub (kosong = tombol disembunyikan)
+                 data-year  : tahun
+                 data-desc  : deskripsi singkat
+                 data-desc juga tampil di bagian atas pop-up "Lihat Detail".
+                 <li> di dalam <ul> = kartu di bagian bawah pop-up
+                 (data-title: judul, data-text: isi, boleh kosong).
+                 Tambah / hapus <li> untuk mengatur jumlah kartunya. -->
+            <ul id="project-data" hidden>
+                <li data-gambar="project1" data-kategori="Akuntansi" data-peran="Siklus Akuntansi · Perusahaan Dagang" data-tech="Jurnal, Buku Besar, Laporan Keuangan" data-live="" data-repo="" data-title="Laporan Keuangan Perusahaan Dagang" data-year="2026" data-desc="Menyusun siklus akuntansi lengkap perusahaan dagang, dari jurnal hingga laporan keuangan." data-file="">
+                    <ul>
+                        <li data-title="Judul Kartu 1" data-text=""></li>
+                        <li data-title="Judul Kartu 2" data-text=""></li>
+                        <li data-title="Judul Kartu 3" data-text=""></li>
+                        <li data-title="Judul Kartu 4" data-text=""></li>
+                        <li data-title="Judul Kartu 5" data-text=""></li>
+                        <li data-title="Judul Kartu 6" data-text=""></li>
+                    </ul>
+                </li>
+                <li data-gambar="project2" data-kategori="Excel" data-peran="Visualisasi Data · Microsoft Excel" data-tech="Microsoft Excel, Dashboard, Visualisasi Data" data-live="" data-repo="" data-title="Dashboard Penjualan Excel" data-year="2026" data-desc="Merangkum data penjualan bulanan ke dalam dashboard yang mudah dibaca." data-file="">
+                    <ul>
+                        <li data-title="Judul Kartu 1" data-text=""></li>
+                        <li data-title="Judul Kartu 2" data-text=""></li>
+                        <li data-title="Judul Kartu 3" data-text=""></li>
+                        <li data-title="Judul Kartu 4" data-text=""></li>
+                        <li data-title="Judul Kartu 5" data-text=""></li>
+                        <li data-title="Judul Kartu 6" data-text=""></li>
+                    </ul>
+                </li>
+                <li data-gambar="project3" data-kategori="Software" data-peran="Pencatatan · Software Akuntansi" data-tech="MYOB Accounting, Accurate Online" data-live="" data-repo="" data-title="Pencatatan Transaksi dengan Software Akuntansi" data-year="2025" data-desc="Mencatat transaksi harian dan membuat laporan menggunakan software akuntansi." data-file="">
+                    <ul>
+                        <li data-title="Judul Kartu 1" data-text=""></li>
+                        <li data-title="Judul Kartu 2" data-text=""></li>
+                        <li data-title="Judul Kartu 3" data-text=""></li>
+                        <li data-title="Judul Kartu 4" data-text=""></li>
+                        <li data-title="Judul Kartu 5" data-text=""></li>
+                        <li data-title="Judul Kartu 6" data-text=""></li>
+                    </ul>
+                </li>
+                <li data-gambar="project2" data-kategori="Excel" data-peran="Visualisasi Data · Microsoft Excel" data-tech="Microsoft Excel, Dashboard, Visualisasi Data" data-live="" data-repo="" data-title="Dashboard Penjualan Excel" data-year="2026" data-desc="Merangkum data penjualan bulanan ke dalam dashboard yang mudah dibaca." data-file="">
+                    <ul>
+                        <li data-title="Judul Kartu 1" data-text=""></li>
+                        <li data-title="Judul Kartu 2" data-text=""></li>
+                        <li data-title="Judul Kartu 3" data-text=""></li>
+                        <li data-title="Judul Kartu 4" data-text=""></li>
+                        <li data-title="Judul Kartu 5" data-text=""></li>
+                        <li data-title="Judul Kartu 6" data-text=""></li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+
+        <!-- ==================== CONTACT ==================== -->
+        <section id="contact">
+            <div class="contact__main">
+                <div class="contact__layout">
+
+                    <!-- ===== KIRI: PESAN AJAKAN ===== -->
+                    <div class="contact__intro reveal">
+                        <h2 class="contact__title">
+                            Let's Work
+                            <span class="contact__title-accent">Together</span>
+                        </h2>
+
+                        <p class="contact__subtitle">
+                            Tertarik bekerja sama? Hubungi saya.
+                        </p>
+
+                        <p class="contact__text">
+                            Saya terbuka untuk posisi full-time maupun magang. Silakan pilih kanal
+                            kontak yang paling nyaman untuk Anda, dan saya akan membalas secepatnya.
+                        </p>
+
+                        <div class="contact__status">
+                            <span class="contact__status-dot"></span>
+                            Open to Full-Time &amp; Internship
+                        </div>
+                    </div>
+
+                    <!-- ===== KANAN: DAFTAR KONTAK =====
+                         Ganti nilai href dan teks .contact__value di tiap <li>:
+                         - WhatsApp : https://wa.me/<nomor tanpa + dan tanpa 0 di depan>, contoh 6281234567890
+                         - Telegram : https://t.me/<username>  (atau https://t.me/+6281234567890 lewat nomor HP)
+                         - Email    : mailto:<alamat email>
+                         - LinkedIn : link profil LinkedIn kamu -->
+                    <ul class="contact__list reveal">
+                        <li>
+                            <a class="contact__link" href="https://wa.me/6283185261102" target="_blank" rel="noopener noreferrer" aria-label="Hubungi lewat WhatsApp">
+                                <span class="contact__icon"><i class="fa-brands fa-whatsapp"></i></span>
+                                <span class="contact__info">
+                                    <span class="contact__label">WhatsApp</span>
+                                    <span class="contact__value">+62 83185261102</span>
+                                </span>
+                                <i class="fa-solid fa-chevron-right contact__arrow"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="contact__link" href="https://t.me/muhammadnuraras21" target="_blank" rel="noopener noreferrer" aria-label="Hubungi lewat Telegram">
+                                <span class="contact__icon"><i class="fa-brands fa-telegram"></i></span>
+                                <span class="contact__info">
+                                    <span class="contact__label">Telegram</span>
+                                    <span class="contact__value">@alexanderzean</span>
+                                </span>
+                                <i class="fa-solid fa-chevron-right contact__arrow"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="contact__link" href="mailto:email@alexanderzeanx.com" aria-label="Kirim email">
+                                <span class="contact__icon"><i class="fa-regular fa-envelope"></i></span>
+                                <span class="contact__info">
+                                    <span class="contact__label">Email</span>
+                                    <span class="contact__value">alexanderzeanx@gmail.com</span>
+                                </span>
+                                <i class="fa-solid fa-chevron-right contact__arrow"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="contact__link" href="https://www.linkedin.com/in/username" target="_blank" rel="noopener noreferrer" aria-label="Buka profil LinkedIn">
+                                <span class="contact__icon"><i class="fa-brands fa-linkedin-in"></i></span>
+                                <span class="contact__info">
+                                    <span class="contact__label">LinkedIn</span>
+                                    <span class="contact__value">Alexander Zean</span>
+                                </span>
+                                <i class="fa-solid fa-chevron-right contact__arrow"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </section>
+</body>
+</html>
