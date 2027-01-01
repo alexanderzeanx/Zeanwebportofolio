@@ -927,13 +927,3 @@ document.querySelectorAll('.experience__track').forEach((track) => {
     const ukur = new ResizeObserver(susun);   // filter, "Lihat Semua", gambar selesai dimuat
     daftar.forEach((ul) => ukur.observe(ul));
 })();
-
-/* CV dari Supabase beda domain, jadi atribut download diabaikan browser; ?download memaksa unduh */
-document.querySelector('a.cv-print')?.addEventListener('click', (e) => {
-    const a = e.currentTarget;
-    const url = new URL(a.href);
-    if (url.hostname.endsWith('.supabase.co')) {
-        url.searchParams.set('download', 'CV-Alexander-Zean.pdf');
-        a.href = url.href;
-    }
-});
