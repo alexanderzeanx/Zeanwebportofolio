@@ -76,12 +76,6 @@ html[data-tema="gelap"] {
 }
 
 
-/* pembuka baru mulai setelah isi website selesai dimuat */
-html.menunggu #preloader {
-    display: none;
-}
-
-
 /* ==========================================================================
    DAFTAR ISI
    1. DASAR (variabel, reset, elemen global)
