@@ -1,0 +1,473 @@
+/* ===== PALET WARNA (ubah di sini) ===== */
+:root {
+    --ungu: #6d28d9;
+    --biru: #2563eb;
+    --toska: #0891b2;
+    --tinta: #1e1b4b;
+    --gradasi: linear-gradient(120deg, var(--tinta), var(--tinta), var(--toska));
+}
+
+/* ==========================================================================
+   DAFTAR ISI
+   1. DASAR (reset, elemen global, form, tombol)
+   2. LOGIN
+   3. EDITOR (sidebar dan bar atas)
+   4. FORM EDITOR (kartu, akordeon, field, gambar)
+   5. PESAN NOTIFIKASI
+   6. TRANSISI DAN ANIMASI
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. DASAR (reset, elemen global, form, tombol)
+   ========================================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+body {
+    min-height: 100vh;
+    font: 15px/1.5 'Plus Jakarta Sans', system-ui, sans-serif;
+    color: var(--tinta);
+    background: #eef0f6;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+input[type=checkbox] {
+    width: 1.05rem;
+    height: 1.05rem;
+    accent-color: var(--ungu);
+    vertical-align: -2px;
+}
+
+input[type=file] {
+    font-size: .85rem;
+    max-width: 100%;
+}
+
+input[type=file]::file-selector-button {
+    font: inherit;
+    margin-right: .6rem;
+    padding: .35rem .8rem;
+    border: 0;
+    border-radius: 999px;
+    background: #ede9fe;
+    color: var(--ungu);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+input:not([type=checkbox]):not([type=file]),
+textarea {
+    width: 100%;
+    padding: .65rem .8rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    background: #fff;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+input:not([type=checkbox]):focus,
+textarea:focus {
+    outline: 0;
+    border-color: var(--ungu);
+    box-shadow: 0 0 0 4px #7c3aed26;
+}
+
+textarea {
+    min-height: 5rem;
+    resize: vertical;
+}
+
+button {
+    padding: .5rem 1.1rem;
+    border: 0;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #3730a3;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .2s, filter .2s;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px #4338ca33;
+}
+
+button:active:not(:disabled) {
+    transform: scale(.96);
+}
+
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: default;
+}
+
+button.utama {
+    background: var(--gradasi);
+    color: #fff;
+}
+
+
+/* ==========================================================================
+   2. LOGIN
+   ========================================================================== */
+
+body:has(#masuk:not([hidden])) {
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: var(--gradasi);
+    background-size: 200% 200%;
+    animation: geser 12s ease infinite alternate;
+}
+
+#masuk {
+    display: grid;
+    gap: 1rem;
+    width: 100%;
+    max-width: 380px;
+    padding: 2rem;
+    border-radius: 24px;
+    background: #fffffff2;
+    box-shadow: 0 30px 60px #1e1b4b55;
+    animation: muncul .6s .15s cubic-bezier(.2,.8,.2,1) backwards;
+}
+
+#masuk h1 {
+    text-align: center;
+    background: var(--gradasi);
+    background-clip: text;
+    color: transparent;
+    font-size: 1.8rem;
+}
+
+#masuk label {
+    display: grid;
+    gap: .3rem;
+    font-weight: 700;
+    font-size: .9rem;
+}
+
+#masuk label:has(#lihat) {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-weight: 400;
+}
+
+#masuk button {
+    padding: .75rem;
+}
+
+#masuk a {
+    text-align: center;
+    color: var(--ungu);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+
+/* ==========================================================================
+   3. EDITOR (sidebar dan bar atas)
+   ========================================================================== */
+
+#editor {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+.sisi {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    padding: 1.4rem .9rem;
+    background: #100d2b;
+    color: #b9b7d6;
+}
+
+.sisi h2 {
+    padding: 0 .8rem;
+    color: #fff;
+    font-size: 1.15rem;
+}
+
+.sisi p {
+    margin: 1.4rem .8rem .3rem;
+    font-size: .8rem;
+    font-weight: 700;
+    color: #8d8ab5;
+}
+
+#menu,
+.sisi__bawah {
+    display: flex;
+    flex-direction: column;
+    gap: .2rem;
+}
+
+.sisi__bawah {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid #ffffff1f;
+}
+
+.sisi button,
+.sisi a {
+    flex-shrink: 0;
+    padding: .7rem .8rem;
+    border-radius: 8px;
+    background: none;
+    color: inherit;
+    font-weight: 700;
+    text-align: left;
+    text-decoration: none;
+}
+
+.sisi button:hover:not(:disabled),
+.sisi a:hover {
+    transform: none;
+    box-shadow: none;
+    background: #ffffff12;
+    color: #fff;
+}
+
+.sisi [aria-current=page],
+.sisi [aria-current=page]:hover:not(:disabled) {
+    background: #4f5fe8;
+    color: #fff;
+}
+
+.konten {
+    padding: 0 clamp(1rem, 3vw, 2rem) 5rem;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    max-width: 960px;
+    padding: 1.1rem 0;
+    background: #eef0f6;
+}
+
+h1 {
+    font-size: 1.4rem;
+}
+
+
+/* ==========================================================================
+   4. FORM EDITOR (kartu, akordeon, field, gambar)
+   ========================================================================== */
+
+#form {
+    max-width: 960px;
+}
+
+.panel {
+    display: grid;
+    gap: 1rem;
+}
+
+.panel > .field {
+    margin: 0;
+    padding: 1.1rem 1.25rem;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 1px 4px #1e1b4b14;
+}
+
+details {
+    margin-top: .6rem;
+    padding: .8rem 1rem;
+    border: 1px solid #e3e5ef;
+    border-radius: 8px;
+    background: #fafbfe;
+}
+
+details details {
+    background: #fff;
+}
+
+summary {
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.field {
+    margin-top: .9rem;
+}
+
+.field > b {
+    display: block;
+    margin-bottom: .4rem;
+    font-size: .9rem;
+}
+
+.dua {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: .5rem;
+}
+
+.aksi {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem;
+    margin: .7rem 0;
+}
+
+.aksi button:last-child:nth-child(n+3),
+.gambar button {
+    background: #ffe4e6;
+    color: #be123c;
+}
+
+.gambar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .6rem;
+    margin-bottom: .5rem;
+}
+
+.gambar img {
+    width: 96px;
+    height: 72px;
+    object-fit: contain;
+    background: #eef2ff;
+    border-radius: 8px;
+}
+
+@media (max-width: 760px) {
+    #editor {
+        display: block;
+    }
+
+    .sisi {
+        position: static;
+        height: auto;
+        padding: .9rem;
+    }
+
+    .sisi p {
+        display: none;
+    }
+
+    #menu,
+    .sisi__bawah {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .sisi button,
+    .sisi a {
+        white-space: nowrap;
+    }
+
+    .sisi__bawah {
+        margin-top: .4rem;
+        padding-top: .4rem;
+    }
+}
+
+
+/* ==========================================================================
+   5. PESAN NOTIFIKASI
+   ========================================================================== */
+
+#pesan {
+    position: fixed;
+    z-index: 3;
+    left: 50%;
+    bottom: 16px;
+    translate: -50% 0;
+    width: max-content;
+    max-width: 92vw;
+    padding: .75rem 1.2rem;
+    border-radius: 999px;
+    background: var(--tinta);
+    color: #fff;
+    box-shadow: 0 10px 24px #1e1b4b55;
+    animation: muncul .3s ease;
+}
+
+#pesan:empty {
+    display: none;
+}
+
+
+/* ==========================================================================
+   6. TRANSISI DAN ANIMASI
+   ========================================================================== */
+
+/* lanjutan animasi dari tombol Owner di halaman depan */
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: var(--gradasi);
+    pointer-events: none;
+    animation: pudar .6s ease forwards;
+}
+
+@keyframes pudar {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+}
+
+@keyframes geser {
+    to {
+        background-position: 100% 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition: none !important;
+    }
+}

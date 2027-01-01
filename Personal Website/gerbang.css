@@ -1,0 +1,90 @@
+/* ==========================================================================
+   DAFTAR ISI
+   1. LAYAR PILIHAN TAMU / OWNER
+   2. TOMBOL PILIHAN
+   3. ANIMASI SAPUAN
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. LAYAR PILIHAN TAMU / OWNER
+   ========================================================================== */
+
+/* animasi pembuka baru mulai setelah memilih */
+html.menunggu #preloader {
+    display: none;
+}
+
+.gerbang {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    text-align: center;
+    background: var(--utama);
+    color: #FEFCFB;
+}
+
+.gerbang[hidden] {
+    display: none;
+}
+
+.gerbang h1 {
+    font: italic 400 clamp(2rem, 6vw, 3.5rem)/1.1 var(--font-display);
+}
+
+
+/* ==========================================================================
+   2. TOMBOL PILIHAN
+   ========================================================================== */
+
+.gerbang__tombol {
+    width: min(280px, 80vw);
+    padding: .9rem;
+    border: 1px solid #FEFCFB;
+    border-radius: 999px;
+    background: transparent;
+    color: #FEFCFB;
+    font: 700 var(--text-base) var(--font-main);
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.gerbang__tombol:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px #0006;
+}
+
+.gerbang__tombol:active {
+    transform: scale(.95);
+}
+
+.gerbang__tombol--utama {
+    background: var(--aksen);
+    border-color: var(--aksen);
+    color: var(--utama);
+}
+
+
+/* ==========================================================================
+   3. ANIMASI SAPUAN
+   ========================================================================== */
+
+.gerbang__sapu {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+.gerbang__sapu--tamu {
+    background: var(--aksen);
+}
+
+.gerbang__sapu--owner {
+    background: linear-gradient(120deg, #1e1b4b, #1e1b4b, #0891b2);
+}
